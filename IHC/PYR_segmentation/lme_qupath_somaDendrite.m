@@ -1,7 +1,6 @@
 %% Simplified linear mixed effects modeling script for soma dendrite layer Qupath analysis
 % This script will perform area x compartment, area x layer, area x layer
-% within compartment, and plotting for soma-dendrite puncta coloc data from
-% an analysis performed by Ben Snyder in Fall 2025.
+% within compartment, and plotting for soma-dendrite puncta coloc data.
 
 % An additional set of stats, plotting assess the conditional probability
 % of A1 being present according to the area, compartment, and puncta (VGAT,
@@ -11,7 +10,7 @@
 % IHCs for the analyses involving those markers
 
 % Author: Ben Snyder
-% Last edit: 20250924
+% Last edit: 20261130
 
 %%
 close all
@@ -22,13 +21,11 @@ clear
 % Preprocess data from compiled count data
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Rework table and create proportions
-% countData = readtable("compiledData_A5overlap_20250924.csv");
-% countData = readtable("compiledData_A1_withA1overlap.csv");
-countData = readtable("combinedData_postA1A5overlap_20250925.xlsx");
+countData = readtable("combinedData_qupath_puncta.xlsx");
 countData = countData(~cellfun(@isempty, countData.CellIdentifier), :);
 
 % Load morphology data
-morphoData = readtable("combined_morphometry_data_20250911.csv");
+morphoData = readtable("combined_morphometry_data.csv");
 
 %% Create lookup key for morphology data
 % Create a composite key from Image and Compartment for efficient lookup
@@ -194,18 +191,15 @@ fprintf('  Matched entries: %d\n', matchedCount);
 fprintf('  Missing morphology data: %d\n', missingMorphoCount);
 
 %% Save density data
-writetable(densityTable, 'countsProportions_allData_noA1A5overlap.csv');
-% writetable(densityTable, 'countsProportions_allData_withA1overlap.csv');
+writetable(densityTable, 'countsProportions_allData_withA1overlap.csv');
 % writetable(densityTable, 'countsProportions_allData_withA5overlap.csv');
 
-% fprintf('Density data saved to countsProportions_allData_noA1A5overlap.csv\n');
+fprintf('Density data saved to countsProportions_allData_withA1overlap.csv\n');
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Perform LME models
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% data = readtable('countsProportionsDensities_A1_A5.csv');
-
 % % For no A1 or A5 analysis
 % data = readtable('countsProportions_allData_noA1A5overlap.csv');
 
@@ -1522,7 +1516,7 @@ exportgraphics(gcf,'VGAT_Colocalization_StackedBar_areaXlayer.eps','Resolution',
 %% Standardized y scaling box plots 
 
 %% Box plots with scatter for Area x Compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 
 % Define variables and labels
 density_vars = {'A5VGATDensity', 'A5VGATonlyDensity', 'A5CBVGATDensity', 'A5PVVGATDensity', 'A5CBPVVGATDensity'};
@@ -1651,7 +1645,7 @@ exportgraphics(gcf, fullfile(outputDir,'A5_VGAT_Colocalization_BoxScatter_areaXc
                    'Resolution', 300, 'ContentType', 'vector');
 
 %% Pie charts for area compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 % Define compartments
 compartments = {'distalDendrite', 'proximalDendrite', 'soma'};
 compartment_labels = {'Distal Dendrite', 'Proximal Dendrite', 'Soma'};
@@ -1930,7 +1924,7 @@ exportgraphics(gcf, fullfile(outputDir,'A5_VGAT_Colocalization_BoxScatter_areaXl
 
 
 %% Pie charts for area layer
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 % Define compartments
 layers = {'Supra', 'Infra'};
 layer_labels = {'Supragranular', 'Infragranular'};

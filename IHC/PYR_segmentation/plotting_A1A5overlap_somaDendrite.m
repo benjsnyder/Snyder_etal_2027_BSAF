@@ -22,7 +22,7 @@ data = data_A1;
 %% Standardized y scaling box plots 
 
 % Box plots with scatter for Area x Compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 
 % Define variables and labels
 density_vars = {'A1VGATDensity', 'A1VGATonlyDensity', 'A1CBVGATDensity', 'A1PVVGATDensity', 'A1CBPVVGATDensity'};
@@ -281,7 +281,7 @@ data = data_A5;
 %% Standardized y scaling box plots 
 
 % Box plots with scatter for Area x Compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 
 % Define variables and labels
 density_vars = {'A5VGATDensity', 'A5VGATonlyDensity', 'A5CBVGATDensity', 'A5PVVGATDensity', 'A5CBPVVGATDensity'};
@@ -534,7 +534,7 @@ exportgraphics(gcf, fullfile(outputDir,'A5_VGAT_Colocalization_BoxScatter_areaXl
 data = data_A1;
 
 %% Pie charts for area compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 % Define compartments
 compartments = {'distalDendrite', 'proximalDendrite', 'soma'};
 compartment_labels = {'Distal Dendrite', 'Proximal Dendrite', 'Soma'};
@@ -698,7 +698,7 @@ for label_idx = 1:length(label_types)
 end
 
 %% Pie charts for area layer
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 % Define compartments
 layers = {'Supra', 'Infra'};
 layer_labels = {'Supragranular', 'Infragranular'};
@@ -1035,7 +1035,7 @@ for label_idx = 1:length(label_types)
 end
 
 %% Pie charts for area layer
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 % Define compartments
 layers = {'Supra', 'Infra'};
 layer_labels = {'Supragranular', 'Infragranular'};
@@ -1214,7 +1214,7 @@ end
 data = data_A1;
 
 %% Stacked bar plots for alpha1 overlap by compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 
 % Define compartments
 compartments = {'distalDendrite', 'proximalDendrite', 'soma'};
@@ -1450,7 +1450,7 @@ exportgraphics(gcf, fullfile(outputDir, 'A1_stacked_bar_by_layer.eps'), ...
 data = data_A5;
 
 %% Stacked bar plots for alpha5 overlap by compartment
-outputDir = 'H:\SomaDendriteSegmentation\Megan_SomaDendriteROIs_FIJI\stats_qupathData_somaDendrite_allData';
+outputDir = '.\stats_qupathData_somaDendrite_allData';
 
 % Define compartments
 compartments = {'distalDendrite', 'proximalDendrite', 'soma'};

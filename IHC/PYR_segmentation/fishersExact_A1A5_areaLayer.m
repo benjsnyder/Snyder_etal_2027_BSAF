@@ -5,12 +5,10 @@ clc; clear;close all;
 
 %% Load Data
 % For A1 analysis
-% % data = readtable('countsProportions_allData_withA1overlap.csv');
-data = readtable('test_countProportions_a1only.csv');
+data = readtable('countsProportions_allData_withA1overlap.csv');
 
 % For A5 analysis
 % data = readtable('countsProportions_allData_withA5overlap.csv');
-% data = readtable('test_countProportions_a5only.csv');
 
 VarNames = data.Properties.VariableNames;
 

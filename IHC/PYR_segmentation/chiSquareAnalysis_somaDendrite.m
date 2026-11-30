@@ -1739,7 +1739,7 @@ if p_axl < 0.05
         coloc_labels, areas, layers);
 end
 
-%% Helper function for chi-square test (same as before)
+%% Helper function for chi-square test
 function [h, p, chi2stat, df] = chi2test_contingency(observed)
     % Chi-square test of independence for contingency table
     % observed: matrix of observed frequencies (rows x columns)
